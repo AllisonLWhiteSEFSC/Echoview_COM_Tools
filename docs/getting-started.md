@@ -54,7 +54,7 @@ Add .raw files to `Fileset 1` in Echoview by pointing Python to a user-specified
     target_dir = r"InsertPathHere" # replace this with the path to your directory
     raw_files = sorted(glob(os.path.join(target_dir, '*.raw')))
 
-    # Add the .raw files to `Fileset 1` in Echoview to create a new .EV file
+    # Add the .raw files to `Fileset 1` in Echoview
     for file_path in raw_files:
       EvFile.Filesets.Item(0).Datafiles.Add(file_path)
     ```
@@ -67,7 +67,7 @@ Add .raw files to `Fileset 1` in Echoview by pointing Python to a user-specified
     # Add all the .raw files in your current directory
     raw_files = sorted(glob(os.path.join(os.getcwd(), '*.raw')))
     
-    # Add the .raw files to `Fileset 1` in Echoview to create a new .EV file
+    # Add the .raw files to `Fileset 1` in Echoview
     for file_path in raw_files:
       EvFile.Filesets.Item(0).Datafiles.Add(file_path)
     ```
