@@ -59,7 +59,7 @@ Most items in the Variable Properties page for Echoview acoustic and virtual var
 This is the most efficient method. The command interface is capable of accessing almost any variable property, and commands can be piped to edit multiple properties in the same line of code. In Echoview 15+, you can easily view the command interface nomenclature for variable properties in the "Properties Information" window. Simply (1) click on the variable you want to edit in your Dataflow, then (2) expand the variable properties pages in the "Properties Information" window to see the command interface nomenclature for all available variable properties.
 
 <p align="center">
-  <img src="assets/ev_properties_info.png" alt="Echoview Properties Information window" width="45%">
+  <img src="../assets/ev_properties_info.png" alt="Echoview Properties Information window" width="45%">
 </p>
    
 !!! example "EXAMPLE 1: Set a Minimum Data Threshold"
@@ -71,9 +71,9 @@ This is the most efficient method. The command interface is capable of accessing
     ```
 
 ???+ note "TIP:"
-    You can view the current values of all variable properties by typing the name of the variable followed by " | Properties" directly into the console window in Echoview.
+    You can view the current values of all variable properties by typing the variable name followed by " | Properties" directly into the console window in Echoview.
     <p align="center">
-      <img src="assets/ev_console_properties.png" alt="Variable Properties displayed in Echoview console window" width="45%">
+      <img src="../assets/ev_console_properties.png" alt="Variable Properties displayed in Echoview console window" width="45%">
     </p>
    
 ### Method 2: Use built-in `COM` objects
