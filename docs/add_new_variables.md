@@ -56,7 +56,9 @@ Most items in the Variable Properties page for Echoview acoustic and virtual var
 
 ### Method 1: Access Echoview's *command interface* via `Exec()`
 
-This is the most efficient method. The command interface is capable of accessing almost any variable property, and commands can be piped to edit multiple properties in the same line of code. In Echoview 15+, you can easily view the command interface nomenclature for variable properties in the "Properties Information" window. Simply (1) click on the variable you want to edit in your Dataflow, then (2) expand the variable properties pages in the "Properties Information" window to see the command interface nomenclature for all available variable properties.
+This is the most efficient method for editing variable properties. The command interface is capable of accessing almost any variable property, and commands can be piped to edit multiple properties in the same line of code. 
+
+In Echoview 15+, you can easily view the command interface nomenclature for variable properties in the "Properties Information" window. Simply (1) click on the variable you want to edit in your Dataflow, then (2) expand the variable properties pages in the "Properties Information" window to see the command interface nomenclature for all available variable properties.
 
 <div align="center">
   <img src="../assets/ev_properties_info.png" width="70%" alt="Echoview Properties Information window" />
@@ -65,15 +67,28 @@ This is the most efficient method. The command interface is capable of accessing
 !!! tip
     Select the property in the "Properties Information" window in Echoview to see accepted values.
 
-!!! example "EXAMPLE 1: Set a Minimum Data Threshold"
+!!! example "EXAMPLE 1: Change the Variable Name"
+    It's highly recommended to assign a descriptive name to variables you create in Echoview rather than simply relying on the default nomenclature. For most variables, you can simply change the `Name` property:
+
+    ```python
+    # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+    EvApp.Exec("Fileset 1: Sv pings T1 | Properties Name = | Raw Sv 18kHz")
+    ```
+
+    In Echoview 15+, some variables are automatically assigned dynamic names. `DynamicName` should be disabled before assigning a user-specified name.
+
+    ```python
+    # Disable dynamic naming and change the name of the variable "Cell statistic [Mean]" to "Mean Cell Statistic 18kHz"
+    EvApp.Exec("Cell statistic [Mean] | Properties DynamicName = | None | Properties Name = | Mean Cell Statistic 18kHz") 
+    ```
+    
+!!! example "EXAMPLE 2: Set a Minimum Data Threshold"
     To set a minimum data threshold for a variable, you need to change three properties in the *Data* variable properties page. First, you need to `ApplyMinimumDataThreshold`, then disable `LockMinimumDataThresholdToMinimumColor`, and lastly assign a numeric value to `MinimumDataThreshold`. You can change these properties separately, or pipe them into one command with `Exec()`.
 
     ```python
     # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
     EvApp.Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
     ```
-
-
    
 ### Method 2: Use built-in `COM` objects
      
