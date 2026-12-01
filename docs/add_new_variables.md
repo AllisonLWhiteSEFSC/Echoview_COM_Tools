@@ -59,8 +59,7 @@ Most items in the Variable Properties page for Echoview acoustic and virtual var
 This is the most efficient method. The command interface is capable of accessing almost any variable property, and commands can be piped to edit multiple properties in the same line of code. In Echoview 15+, you can easily view the command interface nomenclature for variable properties in the "Properties Information" window. Simply (1) click on the variable you want to edit in your Dataflow, then (2) expand the variable properties pages in the "Properties Information" window to see the command interface nomenclature for all available variable properties.
 
 <div align="center">
-<div>
-  <img src="assets/ev_properties_info.png" width="70%" alt="Echoview Properties Information window" />
+  <img src="../assets/ev_properties_info.png" width="70%" alt="Echoview Properties Information window" />
 </div>
 
 > [!TIP]
