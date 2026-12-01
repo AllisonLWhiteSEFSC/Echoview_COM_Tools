@@ -58,10 +58,14 @@ Most items in the Variable Properties page for Echoview acoustic and virtual var
 
 This is the most efficient method. The command interface is capable of accessing almost any variable property, and commands can be piped to edit multiple properties in the same line of code. In Echoview 15+, you can easily view the command interface nomenclature for variable properties in the "Properties Information" window. Simply (1) click on the variable you want to edit in your Dataflow, then (2) expand the variable properties pages in the "Properties Information" window to see the command interface nomenclature for all available variable properties.
 
-<p align="center">
-  <img src="../assets/ev_properties_info.png" alt="Echoview Properties Information window" width="70%">
-</p>
-   
+<div align="center">
+<div>
+  <img src="assets/ev_properties_info.png" width="70%" alt="Echoview Properties Information window" />
+</div>
+
+> [!TIP]
+> Select the property in the "Properties Information" window in Echoview to see accepted values.
+
 !!! example "EXAMPLE 1: Set a Minimum Data Threshold"
     To set a minimum data threshold for a variable, you need to change three properties in the *Data* variable properties page. First, you need to `ApplyMinimumDataThreshold`, then disable `LockMinimumDataThresholdToMinimumColor`, and lastly assign a numeric value to `MinimumDataThreshold`. You can change these properties separately, or pipe them into one command with `Exec()`.
 
@@ -70,8 +74,7 @@ This is the most efficient method. The command interface is capable of accessing
     EvApp.Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
     ```
 
-???+ note "TIP:"
-    Select the property in the "Properties Information" window in Echoview to see accepted values.
+
    
 ### Method 2: Use built-in `COM` objects
      
