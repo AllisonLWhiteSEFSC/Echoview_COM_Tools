@@ -42,6 +42,9 @@ Once you've established a COM connection, you can create a new .EV file.
 EvFile = EvApp.NewFile()
 ```
 
+!!! tip
+  If you want to create a new .EV file from a template, enter the full path to your template within `NewFile()`.
+
 ### Step 3.1: Add .raw data to your new .EV file
 Add .raw files to `Fileset 1` in Echoview by pointing Python to a user-specified directory where the .raw files that you would like to add are stored _OR_ by adding all the .raw files in your current directory.
 
@@ -73,9 +76,14 @@ Add .raw files to `Fileset 1` in Echoview by pointing Python to a user-specified
     ```
 
 ## Step 4: Open an existing .EV file
-To open an existing .EV file, simply point Python to the path where it is stored.
+To open an existing .EV file, point Python to the path where it is stored.
 ```python
 EvFile = EvApp.OpenFile(r"InsertPathHere.EV") # replace this with the path to your .EV file
+```
+
+You can also effectively apply the full workflow from another .EV file to your current .EV file without having to first having to create the .EV file from a template.
+```python
+EvFile.Import(r"InsertPathHere.EV") # replace this with the path to the .EV file containing the workflow you want to apply to your active .EV file.
 ```
 
 ## Step 5: Save your .EV file
