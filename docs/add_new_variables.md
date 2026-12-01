@@ -95,7 +95,7 @@ In Echoview 15+, you can easily view the command interface nomenclature for vari
 Echoview has many built-in `COM` objects which allow users to access methods and properties of various COM collections (including variable properties). All COM collections are organized in the [Echoview COM object hierarchy](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/Automation_Using_COM_Objects/com_object_hierarchy.htm) found in Echoview's help contents. Click on a collection on the COM tree (such as "EvVariableAcousticProperties") to see all available classes, methods, and properties for that COM collection.
 
 <div align="center">
-  <img src="../assets/ev_COM_tree.png" width="70%" alt="Echoview COM object hierarchy" />
+  <img src="../assets/ev_COM_tree.png" width="90%" alt="Echoview COM object hierarchy" />
 </div>
 
 !!! example "EXAMPLE 1: Change the Variable Name"
@@ -119,3 +119,10 @@ Echoview has many built-in `COM` objects which allow users to access methods and
     ```
     
 ## Accessing Information About Existing Variables
+
+You can access information about variables in new or existing .EV files to improve the scalability and automation of your `COM` scripts. 
+
+
+
+
+
