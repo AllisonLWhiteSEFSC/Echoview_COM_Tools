@@ -92,6 +92,30 @@ In Echoview 15+, you can easily view the command interface nomenclature for vari
    
 ### Method 2: Use built-in `COM` objects
      
+Echoview has many built-in `COM` objects which allow users to access methods and properties of various COM collections (including variable properties). All COM collections are organized in the [Echoview COM object hierarchy](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/Automation_Using_COM_Objects/com_object_hierarchy.htm) found in Echoview's help contents. Click on a collection on the COM tree (such as "EvVariableAcousticProperties") to see all available classes, methods, and properties for that COM collection.
 
+<div align="center">
+  <img src="../assets/ev_COM_tree.png" width="70%" alt="Echoview COM object hierarchy" />
+</div>
 
+!!! example "EXAMPLE 1: Change the Variable Name"
+    To access a variable's `COM` object properties, you must first create a Python object referencing the variable 
+
+    ```python
+    # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+    svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
+    svraw.Name = "Raw Sv 18kHz"
+    ```
+
+!!! example "EXAMPLE 2: Set a Minimum Data Threshold"
+    Other than `Name`, most variable properties are accessed through the "EvVariableAcousticProperties" COM collection. *Note that the variable property COM objects often have different names than those used in the command interface.*
+    
+    ```python
+    # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+    svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
+    svraw.Properties.Data.ApplyMinimumThreshold = True
+    svraw.Properties.Data.LockSvMinimum = False
+    svraw.Properties.Data.MinimumThreshold = -60
+    ```
+    
 ## Accessing Information About Existing Variables
