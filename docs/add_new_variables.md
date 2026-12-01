@@ -14,7 +14,7 @@ svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
 ???+ note "NOTE:"
     The variable name in `FindByName()` needs to match the exact name assigned to your operand variable in Echoview, including the transducer number (eg. T1) for raw variables. See [Accessing Information About Existing Variables](#accessing-information-about-existing-variables) for information on how to create a list of existing Echoview variables in Python for ease in automating this process.
  
-Once you've referenced the operand variable, you can create the new variable directly from the Python object you created using the enum value for the new operator listed in Echoview's [EOperator](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
+Once you've referenced the operand variable, you can create the new variable directly from the Python object you created using the enum value for the new operator listed in Echoview's [EOperators](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
 
 !!! example "EXAMPLE: Create a Copy Variable"
 
@@ -52,14 +52,31 @@ For variables that require **two or more operands**, you must:
 
 ## Editing Variable Properties
 
-Most items in the Variable Properties page for Echoview acoustic and virtual variables are accessible and editable via scripting. There are two methods to edit variable properties through scripting:
+Most items in the Variable Properties page for Echoview acoustic and virtual variables are accessible and editable via scripting. There are two methods to edit variable properties through scripting: through Echoview's *command interface* or `COM` objects.
 
-1. Access Echoview's *command interface* via `Exec()`:
-     This is the most efficient method. The command interface is capable of accessing almost any variable property, and commands can be piped to edit multiple properties in the same line of code. In Echoview 15+, you can easily view the command interface nomenclature for variable properties in the "Properties Information" window. Simply click on the variable you want to edit in your Dataflow, then expand the variable properties pages in the "Properties Information" window to see the command interface nomenclature for all available variable properties.
-   
+### Method 1: Access Echoview's *command interface* via `Exec()`
 
+This is the most efficient method. The command interface is capable of accessing almost any variable property, and commands can be piped to edit multiple properties in the same line of code. In Echoview 15+, you can easily view the command interface nomenclature for variable properties in the "Properties Information" window. Simply (1) click on the variable you want to edit in your Dataflow, then (2) expand the variable properties pages in the "Properties Information" window to see the command interface nomenclature for all available variable properties.
+
+<p align="center">
+  <img src="assets/ev_properties_info.png" alt="Echoview Properties Information window" width="45%">
+</p>
    
-3. Use built-in `COM` objects:
+!!! example "EXAMPLE 1: Set a Minimum Data Threshold"
+    To set a minimum data threshold for a variable, you need to change three properties in the *Data* variable properties page. First, you need to `ApplyMinimumDataThreshold`, then disable `LockMinimumDataThresholdToMinimumColor`, and lastly assign a numeric value to `MinimumDataThreshold`. You can change these properties separately, or pipe them into one command with `Exec()`.
+
+    ```python
+    # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+    EvApp.Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
+    ```
+
+???+ note "TIP:"
+    You can view the current values of all variable properties by typing the name of the variable followed by " | Properties" directly into the console window in Echoview.
+    <p align="center">
+      <img src="assets/ev_console_properties.png" alt="Variable Properties displayed in Echoview console window" width="45%">
+    </p>
+   
+### Method 2: Use built-in `COM` objects
      
 
 
