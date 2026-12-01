@@ -81,7 +81,7 @@ To open an existing .EV file, point Python to the path where it is stored.
 EvFile = EvApp.OpenFile(r"InsertPathHere.EV") # replace this with the path to your .EV file
 ```
 
-You can also effectively apply the full workflow from another .EV file to your current .EV file without having to first having to create the .EV file from a template.
+You can also effectively apply the full workflow from another .EV file to your current .EV file without having to create the .EV file from a template.
 ```python
 EvFile.Import(r"InsertPathHere.EV") # replace this with the path to the .EV file containing the workflow you want to apply to your active .EV file.
 ```
