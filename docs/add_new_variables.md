@@ -62,8 +62,8 @@ This is the most efficient method. The command interface is capable of accessing
   <img src="../assets/ev_properties_info.png" width="70%" alt="Echoview Properties Information window" />
 </div>
 
-> [!TIP]
-> Select the property in the "Properties Information" window in Echoview to see accepted values.
+!!! tip
+    Select the property in the "Properties Information" window in Echoview to see accepted values.
 
 !!! example "EXAMPLE 1: Set a Minimum Data Threshold"
     To set a minimum data threshold for a variable, you need to change three properties in the *Data* variable properties page. First, you need to `ApplyMinimumDataThreshold`, then disable `LockMinimumDataThresholdToMinimumColor`, and lastly assign a numeric value to `MinimumDataThreshold`. You can change these properties separately, or pipe them into one command with `Exec()`.
