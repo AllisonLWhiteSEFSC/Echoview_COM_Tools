@@ -18,7 +18,8 @@ def ensure_packages(packages):
 
 # Map {"name_used_in_import": "name_used_in_pip"}
 REQUIRED_PACKAGES = {
-    "pyautogui": "pyautogui",
+    "pywinauto": "pywinauto",
+    "pyperclip": "pyperclip",
     "win32com": "pywin32",
 }
 
@@ -32,6 +33,12 @@ except ImportError:
 
 import win32com.client
 import os
+import time
+import pyperclip
+import win32con
+import win32gui
+import win32process
+from pywinauto import Application, Desktop
 
 # Open EV connection
 EvApp = win32com.client.Dispatch("EchoviewCom.EvApplication")
@@ -42,57 +49,95 @@ EvFile = EvApp.NewFile()
 # Add all .raw files in current directory
 from glob import glob
 raw_files = sorted(glob(os.path.join(os.getcwd(), '*.raw')))
-print(raw_files)
+if not raw_files:
+    raise FileNotFoundError(f"No .raw files found in {os.getcwd()}")
 
 for file_path in raw_files:
     EvFile.Filesets.Item(0).Datafiles.Add(file_path)
 
-# Use PyAutoGUI to click "New" and "Save" to create a .ECS file template from Echoview according to the .raw data
-import os
-import time
-import pyautogui
-import win32con
-import win32gui
+# Use pywinauto to click "New" and "Save" to create a .ECS file template from Echoview according to the .raw data
+# Find the live visible Echoview main window via win32gui
+def find_echoview_hwnd(timeout=15):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        matches = []
 
-# Find the main open Echoview window handle (matching "- Echoview" avoids hidden helper windows)
-ev_hwnd = None
+        def enum_cb(hwnd, _):
+            if not win32gui.IsWindowVisible(hwnd):
+                return
+            title = win32gui.GetWindowText(hwnd)
+            if not title:
+                return
+            t_low = title.lower()
+            if "- echoview" in t_low and not any(
+                b in t_low for b in ("chrome", "edge", "firefox", "jupyter")
+            ):
+                matches.append((hwnd, title))
 
-def find_ev(hwnd, _):
-    global ev_hwnd
-    if win32gui.IsWindowVisible(hwnd) and '- Echoview' in win32gui.GetWindowText(
-        hwnd
-    ):
-        ev_hwnd = hwnd
+        win32gui.EnumWindows(enum_cb, None)
+        if matches:
+            print(f"Found Echoview window: '{matches[0][1]}'")
+            return matches[0][0]
+        time.sleep(0.5)
 
-win32gui.EnumWindows(find_ev, None)
+    raise TimeoutError("Timed out waiting for Echoview main window.")
 
-if not ev_hwnd:
-    raise RuntimeError('Could not find an open Echoview window.')
 
-# Bypass Windows focus lock using Alt, restore if minimized, and bring to front
-pyautogui.press('alt')
-win32gui.ShowWindow(ev_hwnd, win32con.SW_RESTORE)
-win32gui.SetForegroundWindow(ev_hwnd)
+ev_hwnd = find_echoview_hwnd(timeout=15)
+
+# Bring to foreground via win32gui first, then attach pywinauto to that exact handle
+win32gui.ShowWindow(ev_hwnd, win32con.SW_MAXIMIZE)
+try:
+    win32gui.SetForegroundWindow(ev_hwnd)
+except Exception:
+    pass
 time.sleep(0.5)
 
-# Read window coordinates and click the "New" button next to Calibration:
-left, top, right, bottom = win32gui.GetWindowRect(ev_hwnd)
-width = right - left
-height = bottom - top
+app = Application(backend="win32").connect(handle=ev_hwnd)
+ev_win = app.window(handle=ev_hwnd)
+ev_win.set_focus()
+time.sleep(0.3)
 
-new_btn_x = left + int(width * 0.978)
-new_btn_y = top + int(height * 0.465)
-pyautogui.click(new_btn_x, new_btn_y)
-time.sleep(1.2)
+# Find visible "New" buttons in the Fileset window
+new_btns = [b for b in ev_win.descendants(title="New") if b.is_visible()]
+if not new_btns:
+    ev_win.type_keys("{F8}")
+    time.sleep(0.8)
+    new_btns = [b for b in ev_win.descendants(title="New") if b.is_visible()]
 
-# Type the full .ecs save path into the Save As dialog and press Enter
+if not new_btns:
+    raise RuntimeError(
+        "Could not find a visible 'New' button in Echoview's Fileset window."
+    )
+
+# Trigger the Calibration "New" button (use .click() first, falling back to .click_input())
+target_btn = new_btns[-1]
+target_btn.click_input()
+
+# Wait for the standard Windows file dialog (#32770) regardless of its exact title
+save_dlg = Desktop(backend="win32").window(class_name="#32770", visible_only=True)
+save_dlg.wait("ready", timeout=10)
+print(f"Opened dialog: '{save_dlg.window_text()}'")
+
 output_ecs = os.path.abspath('EV Calibration Template.ecs')
 if os.path.exists(output_ecs):
-    os.remove(output_ecs) # Remove any existing template so Windows doesn't show an overwrite prompt
-pyautogui.write(output_ecs, interval=0.01)
-time.sleep(0.3)
-pyautogui.press('enter')
+    os.remove(output_ecs)
+
+pyperclip.copy(output_ecs)
+file_edit = save_dlg.child_window(class_name="Edit")
+file_edit.set_focus()
+file_edit.type_keys("^a^v{ENTER}", with_spaces=True)
+
+# Wait up to 10 seconds for the .ecs file to finish writing before quitting Echoview
+for _ in range(20):
+    if os.path.exists(output_ecs) and os.path.getsize(output_ecs) > 0:
+        break
+    time.sleep(0.5)
+else:
+    raise TimeoutError(f"Echoview did not create '{output_ecs}'.")
 
 #Close Echoview
 EvFile.Close()
 EvApp.Quit()
+del EvFile
+del EvApp
