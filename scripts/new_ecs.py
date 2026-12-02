@@ -55,7 +55,7 @@ if not raw_files:
 for file_path in raw_files:
     EvFile.Filesets.Item(0).Datafiles.Add(file_path)
 
-# Use pywinauto to click "New" and "Save" to create a .ECS file template from Echoview according to the .raw data
+# Use pywinauto to click "New" and "Save" to create a .ecs file template from Echoview with SourceCal values populated from the .raw data
 # Find the live visible Echoview main window via win32gui
 def find_echoview_hwnd(timeout=15):
     deadline = time.time() + timeout
@@ -110,7 +110,7 @@ if not new_btns:
         "Could not find a visible 'New' button in Echoview's Fileset window."
     )
 
-# Trigger the Calibration "New" button (use .click() first, falling back to .click_input())
+# Trigger the Calibration "New" button
 target_btn = new_btns[-1]
 target_btn.click_input()
 
