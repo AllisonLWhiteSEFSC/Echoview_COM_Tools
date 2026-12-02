@@ -1,4 +1,4 @@
-# Applying a Calibration
+# Applying a Calibration to an Echoview Fileset
 
 ## Adding an Existing .ecs File to a Fileset
 
