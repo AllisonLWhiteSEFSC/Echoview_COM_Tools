@@ -27,19 +27,19 @@ Once you've referenced the operand variable, you can create the new variable dir
 
 !!! example "EXAMPLE: Create a Copy Variable"
 
-=== "Python"
-
-    ```python
-    # Create a new "Copy" variable of the operand variable `svraw`
-    svcopy = svraw.AddVariable(16) # 16 is the enum value for the "Copy" operator. Change this value to the enum value for the variable you want to create listed in EOperator.
-     ```
-
-=== "R"
-
-    ```r
-    # Create a new "Copy" variable of the operand variable `svraw`
-    svcopy <- svraw$AddVariable(16) # 16 is the enum value for the "Copy" operator. Change this value to the enum value for the variable you want to create listed in EOperator.
-     ```
+    === "Python"
+    
+        ```python
+        # Create a new "Copy" variable of the operand variable `svraw`
+        svcopy = svraw.AddVariable(16) # 16 is the enum value for the "Copy" operator. Change this value to the enum value for the variable you want to create listed in EOperator.
+         ```
+    
+    === "R"
+    
+        ```r
+        # Create a new "Copy" variable of the operand variable `svraw`
+        svcopy <- svraw$AddVariable(16) # 16 is the enum value for the "Copy" operator. Change this value to the enum value for the variable you want to create listed in EOperator.
+         ```
 
 ???+ note "NOTE:"
     Assigning a name to this action creates a Python or R object that you can then reference when you want to change variable properties or use your new variable as an operand in downstream processing. It **_does not_** change the name of the new variable in Echoview, which defaults to the Echoview naming conventions for new variables ("Copy 1" in this example). It's highly recommended to assign a descriptive name to your new variable in Echoview by [editing the variable properties](#editing-variable-properties).
