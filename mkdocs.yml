@@ -50,7 +50,7 @@ nav:
   - Adding New Variables: add_new_variables.md
   - Lines: lines.md
   - Regions: regions.md
-  # - Detection Algorithms: detection_algorithms.md
-  # - Exporting from Echoview: exporting.md
-  # - Tips for Automating Batch Processing: automation.md
-  # - Resources: resources.md
+  - Detection Algorithms: detection_algorithms.md
+  - Exporting from Echoview: exporting.md
+  - Tips for Automating Batch Processing: automation.md
+  - Additional Resources: resources.md
