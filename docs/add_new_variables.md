@@ -195,7 +195,7 @@ Echoview has many built-in `COM` objects which allow users to access methods and
     === "R"
     
         ```r
-       # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
         svraw <- EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
         
         # Need to break up large chains when using `reticulate`
@@ -205,3 +205,5 @@ Echoview has many built-in `COM` objects which allow users to access methods and
         svraw_data$LockSvMinimum <- FALSE
         svraw_data$MinimumThreshold <- -60
         ```
+
+
