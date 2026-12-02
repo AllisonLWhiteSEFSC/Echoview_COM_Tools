@@ -1,51 +1,85 @@
 # Adding New Variables to Echoview Workflows
 
-Once you've established a `COM` connection with Echoview in Python and either opened an existing .EV file or created a new one, you can build your processing workflow directly in Echoview by creating new variables and editing variable properties as needed. 
+Now that your `COM` connection is set up, .EV file opened, .raw data added, and .ecs calibration file applied, you can build your processing workflow directly in Echoview by creating new variables and editing variable properties as needed. 
 
 ## Creating New Acoustic Variables
 
-To create new variables, you first need to reference the parent variable in your `COM` instance. This will become `Operand 1` for the new variable you create. 
+To create new variables, you first need to reference the parent variable in your `COM` instance. This will become "Operand 1" for the new variable you create. 
 
-```python
-# Reference an existing operand variable for the new variable you want to create.
-svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
-```
+=== "Python"
+
+    ```python
+    # Reference an existing operand variable for the new variable you want to create.
+    svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
+    ```
+
+=== "R"
+
+    ```r
+    # Reference an existing operand variable for the new variable you want to create.
+    svraw <- EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
+    ```
 
 ???+ note "NOTE:"
-    The variable name in `FindByName()` needs to match the exact name assigned to your operand variable in Echoview, including the transducer number (eg. T1) for raw variables. See <a href="automation">Tips for Automating Batch Processing</a> for information on how to create a list of existing Echoview transducers and variables in Python for ease in automating this process.
+    The variable name in `FindByName()` needs to match the exact name assigned to your operand variable in Echoview, including the transducer number (eg. T1) for raw variables. See <a href="automation">Tips for Automating Batch Processing</a> for information on how to create a list of existing Echoview transducers and variables in Python/R for ease in automating this process.
  
-Once you've referenced the operand variable, you can create the new variable directly from the Python object you created using the enum value for the new operator listed in Echoview's [EOperators](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
+Once you've referenced the operand variable, you can create the new variable directly from the Python or R object you created using the enum value for the new operator listed in Echoview's [EOperators](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
 
 !!! example "EXAMPLE: Create a Copy Variable"
+
+=== "Python"
 
     ```python
     # Create a new "Copy" variable of the operand variable `svraw`
     svcopy = svraw.AddVariable(16) # 16 is the enum value for the "Copy" operator. Change this value to the enum value for the variable you want to create listed in EOperator.
-    ```
+     ```
+
+=== "R"
+
+    ```r
+    # Create a new "Copy" variable of the operand variable `svraw`
+    svcopy <- svraw$AddVariable(16) # 16 is the enum value for the "Copy" operator. Change this value to the enum value for the variable you want to create listed in EOperator.
+     ```
 
 ???+ note "NOTE:"
-    Assigning a name to this action creates a Python object that you can then reference when you want to change variable properties or use your new variable as an operand in downstream processing. It **_does not_** change the name of the new variable in Echoview, which defaults to the Echoview naming conventions for new variables ("Copy 1" in this example). It's highly recommended to assign a descriptive name to your new variable in Echoview by [editing the variable properties](#editing-variable-properties).
+    Assigning a name to this action creates a Python or R object that you can then reference when you want to change variable properties or use your new variable as an operand in downstream processing. It **_does not_** change the name of the new variable in Echoview, which defaults to the Echoview naming conventions for new variables ("Copy 1" in this example). It's highly recommended to assign a descriptive name to your new variable in Echoview by [editing the variable properties](#editing-variable-properties).
 
 For variables that require **two or more operands**, you must:
 
-1. Create Python objects for both operand variables,
-2. Create a Python object for your new variable, and
+1. Create Python/R objects for both operand variables,
+2. Create a Python/R object for your new variable, and
 3. Use `SetOperand` to assign all additional operands.
 
 !!! example "EXAMPLE: Create a Single Target Detection Variable with Two Operands"
     Create a "single target detection - split beam (method 2)" variable from a raw TS variable and set the second operand to a raw angular position variable:
 
-    ```python
-    # 1) Create Python objects to reference the two operands.
-    tsraw = EvFile.Variables.FindByName("Fileset 1: TS pings T1")
-    apraw = EvFile.Variables.FindByName("Fileset 1: angular position pings T1")
+    === "Python"
     
-    # 2) Create a new "single target detection - split beam (method 2)" variable and associated Python object
-    sed = tsraw.AddVariable(75)
+        ```python
+        # 1) Create Python objects to reference the two operands.
+        tsraw = EvFile.Variables.FindByName("Fileset 1: TS pings T1")
+        apraw = EvFile.Variables.FindByName("Fileset 1: angular position pings T1")
+        
+        # 2) Create a new "single target detection - split beam (method 2)" variable and associated Python object
+        sed = tsraw.AddVariable(75)
+    
+        # 3) Change the 2nd operator of your new single target detection variable the raw angular position variable `apraw`.
+        sed.SetOperand(2,apraw)
+        ```
 
-    # 3) Change the 2nd operator of your new single target detection variable the raw angular position variable `apraw`.
-    sed.SetOperand(2,apraw)
-    ```
+    === "R"
+    
+        ```r
+        # 1) Create R objects to reference the two operands.
+        tsraw <- EvFile$Variables$FindByName("Fileset 1: TS pings T1")
+        apraw <- EvFile$Variables$FindByName("Fileset 1: angular position pings T1")
+        
+        # 2) Create a new "single target detection - split beam (method 2)" variable and associated R object
+        sed <- tsraw$AddVariable(75)
+    
+        # 3) Change the 2nd operator of your new single target detection variable the raw angular position variable `apraw`.
+        sed$SetOperand(2,apraw)
+        ```
 
 ???+ note "NOTE:"
     When creating variables that _require_ two or more variables (such as "Mask" variables), you may not see the new variable appear in your Echoview Dataflow window until the second operand has been added. The new variable is still created in Echoview, even without a second operand, but it will be Hidden in the Dataflow until you either Show the variable in Echoview by right-clicking in your Dataflow window or until all required operands are added.
@@ -70,25 +104,52 @@ In Echoview 15+, you can easily view the command interface nomenclature for vari
 !!! example "EXAMPLE 1: Change the Variable Name"
     It's highly recommended to assign a descriptive name to variables you create in Echoview rather than simply relying on the default nomenclature. For most variables, you can simply change the `Name` property:
 
-    ```python
-    # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
-    EvApp.Exec("Fileset 1: Sv pings T1 | Properties Name = | Raw Sv 18kHz")
-    ```
+    === "Python"
+    
+        ```python
+        # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+        EvApp.Exec("Fileset 1: Sv pings T1 | Properties Name = | Raw Sv 18kHz")
+        ```
+
+    === "R"
+    
+        ```r
+        # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+        EvApp$Exec("Fileset 1: Sv pings T1 | Properties Name = | Raw Sv 18kHz")
+        ```
 
     In Echoview 15+, some variables are automatically assigned dynamic names. `DynamicName` should be disabled before assigning a user-specified name.
 
-    ```python
-    # Disable dynamic naming and change the name of the variable "Cell statistic [Mean]" to "Mean Cell Statistic 18kHz"
-    EvApp.Exec("Cell statistic [Mean] | Properties DynamicName = | None | Properties Name = | Mean Cell Statistic 18kHz") 
-    ```
+    === "Python"
+    
+        ```python
+        # Disable dynamic naming and change the name of the variable "Cell statistic [Mean]" to "Mean Cell Statistic 18kHz"
+        EvApp.Exec("Cell statistic [Mean] | Properties DynamicName = | None | Properties Name = | Mean Cell Statistic 18kHz") 
+        ```
+
+    === "R"
+    
+        ```r
+        # Disable dynamic naming and change the name of the variable "Cell statistic [Mean]" to "Mean Cell Statistic 18kHz"
+        EvApp$Exec("Cell statistic [Mean] | Properties DynamicName = | None | Properties Name = | Mean Cell Statistic 18kHz") 
+        ```
     
 !!! example "EXAMPLE 2: Set a Minimum Data Threshold"
     To set a minimum data threshold for a variable, you need to change three properties in the *Data* variable properties page. First, you need to `ApplyMinimumDataThreshold`, then disable `LockMinimumDataThresholdToMinimumColor`, and lastly assign a numeric value to `MinimumDataThreshold`. You can change these properties separately, or pipe them into one command with `Exec()`.
 
-    ```python
-    # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
-    EvApp.Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
-    ```
+    === "Python"
+    
+        ```python
+        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        EvApp.Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
+        ```
+
+    === "R"
+    
+        ```r
+        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        EvApp$Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
+        ```
    
 ### Method 2: Use built-in `COM` objects
      
@@ -99,26 +160,48 @@ Echoview has many built-in `COM` objects which allow users to access methods and
 </div>
 
 !!! example "EXAMPLE 1: Change the Variable Name"
-    To access a variable's `COM` object properties, you must first create a Python object referencing the variable 
+    To access a variable's `COM` object properties, you must first create a Python or R object referencing the variable 
 
-    ```python
-    # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
-    svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
-    svraw.Name = "Raw Sv 18kHz"
-    ```
+    === "Python"
+    
+        ```python
+        # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+        svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
+        svraw.Name = "Raw Sv 18kHz"
+        ```
+
+    === "R"
+    
+        ```r
+        # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+        svraw <- EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
+        svraw$Name <- "Raw Sv 18kHz"
+        ```
 
 !!! example "EXAMPLE 2: Set a Minimum Data Threshold"
     Other than `Name`, most variable properties are accessed through the "EvVariableAcousticProperties" COM collection. *Note that the variable property COM objects often have different names than those used in the command interface.*
+
+    === "Python"
     
-    ```python
-    # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
-    svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
-    svraw.Properties.Data.ApplyMinimumThreshold = True
-    svraw.Properties.Data.LockSvMinimum = False
-    svraw.Properties.Data.MinimumThreshold = -60
-    ```
+        ```python
+        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
+        
+        svraw.Properties.Data.ApplyMinimumThreshold = True
+        svraw.Properties.Data.LockSvMinimum = False
+        svraw.Properties.Data.MinimumThreshold = -60
+        ```
 
+    === "R"
+    
+        ```r
+       # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        svraw <- EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
+        
+        # Need to break up large chains when using `reticulate`
+        svraw_data <- svraw$Properties$Data
 
-
-
-
+        svraw_data$ApplyMinimumThreshold <- TRUE
+        svraw_data$LockSvMinimum <- FALSE
+        svraw_data$MinimumThreshold <- -60
+        ```
