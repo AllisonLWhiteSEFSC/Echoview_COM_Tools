@@ -2,11 +2,6 @@ site_name: Echoview COM Tools
 repo_url: https://github.com/AllisonLWhiteSEFSC/Echoview_COM_Tools
 site_author: Allison L White
 
-on:
-  push:
-    branches:
-      - main
-
 theme:
   name: material
   logo: assets/NOAA-color-logo-no-text-print.png
