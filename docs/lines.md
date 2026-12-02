@@ -2,6 +2,9 @@
 
 ## Creating Editable Lines
 
+!!! example "EXAMPLE: Create a Fixed Depth Line"
+
+
 ## Creating Virtual Lines
 
 !!! example "EXAMPLE: Create a Best Bottom Candidate Line Pick"
