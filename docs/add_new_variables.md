@@ -1,4 +1,4 @@
-# Adding New Variables to Echoview Workflows Through `COM`
+# Adding New Variables to Echoview Workflows
 
 Once you've established a `COM` connection with Echoview in Python and either opened an existing .EV file or created a new one, you can build your processing workflow directly in Echoview by creating new variables and editing variable properties as needed. 
 
