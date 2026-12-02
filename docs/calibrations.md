@@ -1,4 +1,4 @@
-# Applying a Calibration via `COM`
+# Applying a Calibration
 
 ## Adding an Existing .ecs File to a Fileset
 
