@@ -46,4 +46,11 @@ extra_css:
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
-  - Add New Variables: add_new_variables.md
+  - Applying Calibrations: calibrations.md
+  - Adding New Variables: add_new_variables.md
+  - Lines: lines.md
+  - Regions: regions.md
+  # - Detection Algorithms: detection_algorithms.md
+  # - Exporting from Echoview: exporting.md
+  # - Tips for Automating Batch Processing: automation.md
+  # - Resources: resources.md
