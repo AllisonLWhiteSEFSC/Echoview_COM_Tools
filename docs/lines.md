@@ -57,16 +57,37 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
     
         ```python
         # Create a Threshold Offset from the raw Sv variable "Fileset 1: Sv pings T1" and fixed-depth line "near-field"
-        # Threshold Offset Line Properties: Detect minimum threshold: true; Threshold (dB): -70; Maximum detection distance (m): 10; Direction of detection: Below operand line
+        # Threshold Offset Line Properties: 
+        # Detect minimum threshold: true
+        # Threshold (dB): -70
+        # Maximum detection distance (m): 10
+        # Direction of detection: Below operand line
         thresholdcavitation = EvApp.Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
         ```
 
     === "R"
         ```r
         # Create a Threshold Offset from the raw Sv variable "Fileset 1: Sv pings T1" and fixed-depth line "near-field"
-        # Threshold Offset Line Properties: Detect minimum threshold: true; Threshold (dB): -70; Maximum detection distance (m): 10; Direction of detection: Below operand line
+        # Threshold Offset Line Properties: 
+        # Detect minimum threshold: true
+        # Threshold (dB): -70
+        # Maximum detection distance (m): 10
+        # Direction of detection: Below operand line
         thresholdcavitation <- EvApp$Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
         ```
+
+## Creating Editable Lines
+
+Echoview offers several `COM` methods for creating editable lines.
+
+!!! example "EXAMPLE 1: Create a Linear Offset from an Existing Line"
+    `CreateOffsetLinear` can be used to create an editable line that is offset from an existing line, such as a best bottom candidate line pick.
+
+    === "Python"
+
+        ```python
+        # Create an editable line named "BottomOffset" 0.5 m above the existing line "BestBottom" (see Example 2 in [Creating Virtual Lines](#creating-virtual-lines) for the creation of the bestbottom line object)
+        bottomoffset = 
 
 ## Importing an Existing Line
 
