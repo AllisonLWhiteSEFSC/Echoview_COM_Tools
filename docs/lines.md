@@ -11,15 +11,15 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
   
         ```python
         # Create a fixed-depth line at 1.5 m named "near-field"
-    nearfield = EvApp.Exec("Ev File | CreateLine FixedDepthLineOperator | Properties DynamicName = | None | Properties Name = | near-field | Properties Depth = | 1.5")
-    ```
+        nearfield = EvApp.Exec("Ev File | CreateLine FixedDepthLineOperator | Properties DynamicName = | None | Properties Name = | near-field | Properties Depth = | 1.5")
+        ```
 
     === "R"
 
         ```r
         # Create a fixed-depth line at 1.5 m named "near-field"
-    nearfield <- EvApp$Exec("Ev File | CreateLine FixedDepthLineOperator | Properties DynamicName = | None | Properties Name = | near-field | Properties Depth = | 1.5")
-    ```
+        nearfield <- EvApp$Exec("Ev File | CreateLine FixedDepthLineOperator | Properties DynamicName = | None | Properties Name = | near-field | Properties Depth = | 1.5")
+        ```
 
 !!! example "EXAMPLE 2: Create a Best Bottom Candidate Line Pick"
     The `BestBottomCandidateLinePickOperator` requires one operand: an acoustic variable. 
@@ -29,9 +29,6 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
           ```python
           # Create a best bottom candidate line pick from the raw Sv variable "Fileset 1: Sv pings T1".
           # Best Bottom Candidate Line Pick Properties: 
-          # Start depth (m): 5
-          # Stop depth (m): 1000 
-          # Minimum Sv for good pick (dB): -70
           # Use backstep: true
           # Discrimination level (dB): -62
           # Peak threshold (dB): -55
@@ -44,9 +41,6 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
         ```r
         # Create a best bottom candidate line pick from the raw Sv variable "Fileset 1: Sv pings T1".
         # Best Bottom Candidate Line Pick Properties: 
-        # Start depth (m): 5
-        # Stop depth (m): 1000 
-        # Minimum Sv for good pick (dB): -70
         # Use backstep: true
         # Discrimination level (dB): -62
         # Peak threshold (dB): -55
@@ -55,7 +49,9 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
         ```
         
 !!! example "EXAMPLE 3: Create a Threshold Offset"
-    The `ThresholdOffsetOperator` requires two operands: an acoustic variable and another line from which it's offset. The command structure follows: `Acoustic Variable Operand | CreateLine ThresholdOffsetOperator | Line Operand`.
+    The `ThresholdOffsetOperator` requires two operands: 1) an acoustic variable and 2) another line from which it's offset. The command structure follows: 
+    
+    `Acoustic Variable Operand | CreateLine ThresholdOffsetOperator | Line Operand`.
 
     === "Python"
     
