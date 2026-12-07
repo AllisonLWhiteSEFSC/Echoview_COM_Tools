@@ -88,6 +88,7 @@ Echoview offers several `COM` methods for creating editable lines.
         ```python
         # Create an editable line named "BottomOffset" 0.5 m above the existing line "BestBottom" (see Example 2 in [Creating Virtual Lines](#creating-virtual-lines) for the creation of the bestbottom line object)
         bottomoffset = 
+        ```
 
 ## Importing an Existing Line
 
