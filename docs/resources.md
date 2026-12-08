@@ -10,4 +10,4 @@
 
 [EchoviewR](https://github.com/AustralianAntarcticDivision/EchoviewR): An R package for interfacing between Echoview and R using `COM` scripting.
 
-[Half Beam Angle - R & Echoview](https://svengastauer.wordpress.com/r-coding/r-echoview/): A blog from Sven Gastauer with examples on scripting Echoview through R.
+[Half Beam Angle - R & Echoview](https://svengastauer.wordpress.com/r-coding/r-echoview/): A blog from Sven Gastauer with examples on scripting Echoview through R via `RDCOMClient`.
