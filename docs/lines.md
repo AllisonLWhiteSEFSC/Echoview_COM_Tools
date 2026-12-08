@@ -1,5 +1,7 @@
 # Creating, Importing, and Exporting Lines in Echoview
 
+Lines are often applied early in acoustic data processing workflows to exclude unwanted data (such as datapoints from the near-field and seafloor/acoustic deadzone) from further analysis. Both virtual and editable lines can be created via automation in Echoview. Lines can also be imported and exported through your automated workflow.
+
 ## Creating Virtual Lines
 
 The easiest way to create virtual lines is using `CreateLine` in the command interface.
@@ -11,14 +13,20 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
   
         ```python
         # Create a fixed-depth line at 1.5 m named "near-field"
-        nearfield = EvApp.Exec("Ev File | CreateLine FixedDepthLineOperator | Properties DynamicName = | None | Properties Name = | near-field | Properties Depth = | 1.5")
+        nearfield = EvApp.Exec("Ev File | CreateLine FixedDepthLineOperator | "
+            "Properties DynamicName = | None | "
+            "Properties Name = | near-field | "
+            "Properties Depth = | 1.5")
         ```
 
     === "R"
 
         ```r
         # Create a fixed-depth line at 1.5 m named "near-field"
-        nearfield <- EvApp$Exec("Ev File | CreateLine FixedDepthLineOperator | Properties DynamicName = | None | Properties Name = | near-field | Properties Depth = | 1.5")
+        nearfield <- EvApp$Exec("Ev File | CreateLine FixedDepthLineOperator | "
+            "Properties DynamicName = | None | "
+            "Properties Name = | near-field | "
+            "Properties Depth = | 1.5")
         ```
 
 !!! example "EXAMPLE 2: Create a Best Bottom Candidate Line Pick"
@@ -33,7 +41,12 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
           # Discrimination level (dB): -62
           # Peak threshold (dB): -55
           # Maximum dropouts (samples): 1
-          bestbottom = EvApp.Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | Properties Name = | BestBottom | Properties LinePickUseBackstep = | true | Properties LinePickDiscriminationLevel = | -62 | Properties LinePickPeakThreshold = | -55 | Properties LinePickMaximumDropouts = | 1")
+          bestbottom = EvApp.Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | "
+              "Properties Name = | BestBottom | "
+              "Properties LinePickUseBackstep = | true | "
+              "Properties LinePickDiscriminationLevel = | -62 | "
+              "Properties LinePickPeakThreshold = | -55 | "
+              "Properties LinePickMaximumDropouts = | 1")
           ```
 
     === "R"
@@ -45,7 +58,12 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
         # Discrimination level (dB): -62
         # Peak threshold (dB): -55
         # Maximum dropouts (samples): 1
-        bestbottom <- EvApp$Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | Properties Name = | BestBottom | Properties LinePickUseBackstep = | true | Properties LinePickDiscriminationLevel = | -62 | Properties LinePickPeakThreshold = | -55 | Properties LinePickMaximumDropouts = | 1")
+        bestbottom <- EvApp$Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | "
+            "Properties Name = | BestBottom | "
+            "Properties LinePickUseBackstep = | true | "
+            "Properties LinePickDiscriminationLevel = | -62 | "
+            "Properties LinePickPeakThreshold = | -55 | "
+            "Properties LinePickMaximumDropouts = | 1")
         ```
         
 !!! example "EXAMPLE 3: Create a Threshold Offset"
