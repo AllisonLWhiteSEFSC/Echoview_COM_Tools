@@ -13,7 +13,7 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
   
         ```python
         # Create a fixed-depth line at 1.5 m named "near-field"
-        nearfield = EvApp.Exec("Ev File | CreateLine FixedDepthLineOperator | "
+        EvApp.Exec("Ev File | CreateLine FixedDepthLineOperator | "
             "Properties DynamicName = | None | "
             "Properties Name = | near-field | "
             "Properties Depth = | 1.5")
@@ -23,7 +23,7 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
 
         ```r
         # Create a fixed-depth line at 1.5 m named "near-field"
-        nearfield <- EvApp$Exec("Ev File | CreateLine FixedDepthLineOperator | "
+        EvApp$Exec("Ev File | CreateLine FixedDepthLineOperator | "
             "Properties DynamicName = | None | "
             "Properties Name = | near-field | "
             "Properties Depth = | 1.5")
@@ -37,11 +37,11 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
           ```python
           # Create a best bottom candidate line pick from the raw Sv variable "Fileset 1: Sv pings T1".
           # Best Bottom Candidate Line Pick Properties: 
-          # Use backstep: true
-          # Discrimination level (dB): -62
-          # Peak threshold (dB): -55
-          # Maximum dropouts (samples): 1
-          bestbottom = EvApp.Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | "
+              # Use backstep: true
+              # Discrimination level (dB): -62
+              # Peak threshold (dB): -55
+              # Maximum dropouts (samples): 1
+          EvApp.Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | "
               "Properties Name = | BestBottom | "
               "Properties LinePickUseBackstep = | true | "
               "Properties LinePickDiscriminationLevel = | -62 | "
@@ -53,12 +53,12 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
 
         ```r
         # Create a best bottom candidate line pick from the raw Sv variable "Fileset 1: Sv pings T1".
-        # Best Bottom Candidate Line Pick Properties: 
-        # Use backstep: true
-        # Discrimination level (dB): -62
-        # Peak threshold (dB): -55
-        # Maximum dropouts (samples): 1
-        bestbottom <- EvApp$Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | "
+            # Best Bottom Candidate Line Pick Properties: 
+            # Use backstep: true
+            # Discrimination level (dB): -62
+            # Peak threshold (dB): -55
+            # Maximum dropouts (samples): 1
+        EvApp$Exec("Fileset 1: Sv pings T1 | CreateLine BestBottomCandidateLinePickOperator | "
             "Properties Name = | BestBottom | "
             "Properties LinePickUseBackstep = | true | "
             "Properties LinePickDiscriminationLevel = | -62 | "
@@ -76,22 +76,22 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
         ```python
         # Create a Threshold Offset from the raw Sv variable "Fileset 1: Sv pings T1" and fixed-depth line "near-field"
         # Threshold Offset Line Properties: 
-        # Detect minimum threshold: true
-        # Threshold (dB): -70
-        # Maximum detection distance (m): 10
-        # Direction of detection: Below operand line
-        thresholdcavitation = EvApp.Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
+            # Detect minimum threshold: true
+            # Threshold (dB): -70
+            # Maximum detection distance (m): 10
+            # Direction of detection: Below operand line
+        EvApp.Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
         ```
 
     === "R"
         ```r
         # Create a Threshold Offset from the raw Sv variable "Fileset 1: Sv pings T1" and fixed-depth line "near-field"
-        # Threshold Offset Line Properties: 
-        # Detect minimum threshold: true
-        # Threshold (dB): -70
-        # Maximum detection distance (m): 10
-        # Direction of detection: Below operand line
-        thresholdcavitation <- EvApp$Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
+            # Threshold Offset Line Properties: 
+            # Detect minimum threshold: true
+            # Threshold (dB): -70
+            # Maximum detection distance (m): 10
+            # Direction of detection: Below operand line
+        EvApp$Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
         ```
 
 ## Creating Editable Lines
@@ -99,15 +99,45 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
 Echoview offers several `COM` methods for creating editable lines.
 
 !!! example "EXAMPLE 1: Create a Linear Offset from an Existing Line"
-    `CreateOffsetLinear` can be used to create an editable line that is offset from an existing line, such as a best bottom candidate line pick.
+    `CreateOffsetLinear` can be used to create an editable line that is offset from an existing line, such as a best bottom candidate line pick (see Example 2 in [Creating Virtual Lines](#creating-virtual-lines)).
 
     === "Python"
 
         ```python
-        # Create an editable line named "BottomOffset" 0.5 m above the existing line "BestBottom" (see Example 2 in [Creating Virtual Lines](#creating-virtual-lines) for the creation of the bestbottom line object)
-        bottomoffset = 
+        # Create a COM object for the line "BestBottom"
+        bestbottom = EvFile.Lines.FindByName("BestBottom")
+        
+        # Create an editable line with the following offset properties:
+            # Multiply depth by: 1
+            # Then add (m): -0.5
+            # Span gaps: True
+        bottomoffset = EvFile.Lines.CreateOffsetLinear(bestbottom,1,-0.5,True)
+        
+        # Change the name of the new line to "BottomOffset" in Echoview
+        bottomoffset.Name = "BottomOffset"
         ```
 
+    === "R"
+
+        ```r
+        # Create a COM object for the line "BestBottom"
+        bestbottom <- EvFile$Lines$FindByName("BestBottom")
+        
+        # Create an editable line with the following linear offset properties:
+            # Multiply depth by: 1
+            # Then add (m): -0.5
+            # Span gaps: True
+        bottomoffset <- EvFile$Lines$CreateOffsetLinear(bestbottom,1,-0.5,TRUE)
+        
+        # Change the name of the new line to "BottomOffset" in Echoview
+        bottomoffset$Name <- "BottomOffset"
+        ```
+
+!!!+ note "NOTE:"
+    If a name is assigned in Python/R to create an Echoview object via the *command interface*, the object created in Python/R is a simple character string. `COM` methods require a `COM` object first be created in Python/R. In the above example, `bestbottom` needs to be written as a `COM` object to use the `COM` method `CreatOffsetLinear` because the virtual line "BestBottom" created in Example 2 under [Creating Virtual Lines](#creating-virtual-lines) was executed using the *command interface* without assigning a `COM` object.
+
 ## Importing an Existing Line
+
+
 
 ## Exporting Lines
