@@ -4,26 +4,26 @@ Now that your `COM` connection is set up, .EV file opened, .raw data added, and 
 
 ## Creating New Acoustic Variables
 
-To create new variables, you first need to reference the parent variable in your `COM` instance. This will become "Operand 1" for the new variable you create. 
+To create new variables, you first need to create a `COM` object referencing the parent variable in your `COM` instance. This will become "Operand 1" for the new variable you create. 
 
 === "Python"
 
     ```python
-    # Reference an existing operand variable for the new variable you want to create.
+    # Create a COM object to reference an existing operand variable for the new variable you want to create.
     svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
     ```
 
 === "R"
 
     ```r
-    # Reference an existing operand variable for the new variable you want to create.
+    # Create a COM object to reference an existing operand variable for the new variable you want to create.
     svraw <- EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
     ```
 
 ???+ note "NOTE:"
     The variable name in `FindByName()` needs to match the exact name assigned to your operand variable in Echoview, including the transducer number (eg. T1) for raw variables. See <a href="automation">Tips for Automating Batch Processing</a> for information on how to create a list of existing Echoview transducers and variables in Python/R for ease in automating this process.
  
-Once you've referenced the operand variable, you can create the new variable directly from the Python or R object you created using the enum value for the new operator listed in Echoview's [EOperators](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
+Once you've referenced the operand variable, you can create the new variable directly from the `COM` object you created using the enum value for the new operator listed in Echoview's [EOperators](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
 
 !!! example "EXAMPLE: Create a Copy Variable"
 
@@ -46,8 +46,8 @@ Once you've referenced the operand variable, you can create the new variable dir
 
 For variables that require **two or more operands**, you must:
 
-1. Create Python/R objects for both operand variables,
-2. Create a Python/R object for your new variable, and
+1. Create `COM` objects for both operand variables,
+2. Create a `COM` object for your new variable, and
 3. Use `SetOperand` to assign all additional operands.
 
 !!! example "EXAMPLE: Create a Single Target Detection Variable with Two Operands"
@@ -56,11 +56,11 @@ For variables that require **two or more operands**, you must:
     === "Python"
     
         ```python
-        # 1) Create Python objects to reference the two operands.
+        # 1) Create COM objects to reference the two operands.
         tsraw = EvFile.Variables.FindByName("Fileset 1: TS pings T1")
         apraw = EvFile.Variables.FindByName("Fileset 1: angular position pings T1")
         
-        # 2) Create a new "single target detection - split beam (method 2)" variable and associated Python object
+        # 2) Create a new "single target detection - split beam (method 2)" variable and associated COM object
         sed = tsraw.AddVariable(75)
     
         # 3) Change the 2nd operator of your new single target detection variable the raw angular position variable `apraw`.
@@ -70,11 +70,11 @@ For variables that require **two or more operands**, you must:
     === "R"
     
         ```r
-        # 1) Create R objects to reference the two operands.
+        # 1) Create COM objects to reference the two operands.
         tsraw <- EvFile$Variables$FindByName("Fileset 1: TS pings T1")
         apraw <- EvFile$Variables$FindByName("Fileset 1: angular position pings T1")
         
-        # 2) Create a new "single target detection - split beam (method 2)" variable and associated R object
+        # 2) Create a new "single target detection - split beam (method 2)" variable and associated COM object
         sed <- tsraw$AddVariable(75)
     
         # 3) Change the 2nd operator of your new single target detection variable the raw angular position variable `apraw`.
@@ -141,52 +141,63 @@ In Echoview 15+, you can easily view the command interface nomenclature for vari
     
         ```python
         # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
-        EvApp.Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
+        EvApp.Exec("Fileset 1: Sv pings T1 | "
+            "Properties ApplyMinimumDataThreshold = | true | "
+            "Properties LockMinimumDataThresholdToMinimumColor = | false | "
+            "Properties MinimumDataThreshold = | -60")
         ```
 
     === "R"
     
         ```r
         # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
-        EvApp$Exec("Fileset 1: Sv pings T1 | Properties ApplyMinimumDataThreshold = | true | Properties LockMinimumDataThresholdToMinimumColor = | false | Properties MinimumDataThreshold = | -60")
+        EvApp$Exec("Fileset 1: Sv pings T1 | "
+            "Properties ApplyMinimumDataThreshold = | true | "
+            "Properties LockMinimumDataThresholdToMinimumColor = | false | "
+            "Properties MinimumDataThreshold = | -60")
         ```
    
 ### Method 2: Use built-in `COM` objects
      
-Echoview has many built-in `COM` objects which allow users to access methods and properties of various COM collections (including variable properties). All COM collections are organized in the [Echoview COM object hierarchy](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/Automation_Using_COM_Objects/com_object_hierarchy.htm) found in Echoview's help contents. Click on a collection on the COM tree (such as "EvVariableAcousticProperties") to see all available classes, methods, and properties for that COM collection.
+Echoview has many built-in `COM` objects which allow users to access methods and properties of various `COM` collections (including variable properties). All `COM` collections are organized in the [Echoview COM object hierarchy](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/Automation_Using_COM_Objects/com_object_hierarchy.htm) found in Echoview's help contents. Click on a collection on the `COM` tree (such as "EvVariableAcousticProperties") to see all available classes, methods, and properties for that `COM` collection.
 
 <div align="center">
   <img src="../assets/ev_COM_tree.png" width="90%" alt="Echoview COM object hierarchy" />
 </div>
 
 !!! example "EXAMPLE 1: Change the Variable Name"
-    To access a variable's `COM` object properties, you must first create a Python or R object referencing the variable 
+    To access a variable's `COM` object properties, you must first create a `COM` object referencing the variable 
 
     === "Python"
     
         ```python
-        # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+        # Create a COM object referencing the raw variable "Fileset 1: Sv pings T1"
         svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
+
+        # Change the name of the raw variable to "Raw Sv 18kHz"
         svraw.Name = "Raw Sv 18kHz"
         ```
 
     === "R"
     
         ```r
-        # Change the name of the raw variable "Fileset 1: Sv pings T1" to "Raw Sv 18kHz"
+        # Create a COM object referencing the raw variable "Fileset 1: Sv pings T1"
         svraw <- EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
+
+        # Change the name of the raw variable to "Raw Sv 18kHz"
         svraw$Name <- "Raw Sv 18kHz"
         ```
 
 !!! example "EXAMPLE 2: Set a Minimum Data Threshold"
-    Other than `Name`, most variable properties are accessed through the "EvVariableAcousticProperties" COM collection. *Note that the variable property COM objects often have different names than those used in the command interface.*
+    Other than `Name`, most variable properties are accessed through the "EvVariableAcousticProperties" `COM` collection. Note that the variable property `COM` objects often have different names than those used in the *command interface*.
 
     === "Python"
     
         ```python
-        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        # Create a COM object for the raw Sv variable "Fileset 1: Sv pings T1"
         svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
-        
+
+        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
         svraw.Properties.Data.ApplyMinimumThreshold = True
         svraw.Properties.Data.LockSvMinimum = False
         svraw.Properties.Data.MinimumThreshold = -60
@@ -195,15 +206,13 @@ Echoview has many built-in `COM` objects which allow users to access methods and
     === "R"
     
         ```r
-        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        # Create a COM object for the raw Sv variable "Fileset 1: Sv pings T1"
         svraw <- EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
-        
-        # Need to break up large chains when using `reticulate`
-        svraw_data <- svraw$Properties$Data
 
+        # Set a -60 dB minimum data threshold to the raw Sv variable for T1.
+        svraw_data <- svraw$Properties$Data
+        # Need to break up large chains when using `reticulate`
         svraw_data$ApplyMinimumThreshold <- TRUE
         svraw_data$LockSvMinimum <- FALSE
         svraw_data$MinimumThreshold <- -60
         ```
-
-
