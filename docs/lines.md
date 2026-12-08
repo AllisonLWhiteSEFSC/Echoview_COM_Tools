@@ -96,7 +96,12 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
 
 ## Creating Editable Lines
 
-Echoview offers several `COM` methods for creating editable lines.
+Echoview offers the following [`COM` methods for creating editable lines](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/COM_object_EvLinesCollection.htm#Lines_example):
+
+* `CreateFixedDepth`
+* `CreateLinePick`
+* `CreateOffsetLinear`
+* `CreateOffsetOffAxisAngle`
 
 !!! example "EXAMPLE 1: Create a Linear Offset from an Existing Line"
     `CreateOffsetLinear` can be used to create an editable line that is offset from an existing line, such as a best bottom candidate line pick (see Example 2 in [Creating Virtual Lines](#creating-virtual-lines)).
