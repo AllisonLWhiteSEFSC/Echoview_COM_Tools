@@ -11,7 +11,7 @@
 ## Step 1: Install `pywin32`
 `pywin32` is the Python package for Windows Extensions, including Component Object Model (COM) support. It can easily by installed in Python via `pip`. 
 
-`pywin32` can also be called in R via the `reticulate` package, and is currently more actively maintained than any native R packages for COM applications in Windows.
+`pywin32` can also be called in R via the `reticulate` package, and is currently more actively maintained than any native R packages for `COM` applications in Windows.
 
 === "Python"
 
@@ -27,7 +27,7 @@
     ```
 
 ## Step 2: Open an Echoview instance on your machine
-This establishes a COM connection between Python (or R) and Echoview. This is the first step in any Echoview COM script, whether you are [creating a new .EV file](#step-3-create-a-new-ev-file-and-load-raw-data) or [opening/editing an existing .EV file](#step-4-open-an-existing-ev-file).
+This establishes a `COM` connection between Python (or R) and Echoview. This is the first step in any Echoview `COM` script, whether you are [creating a new .EV file](#step-3-create-a-new-ev-file-and-load-raw-data) or [opening/editing an existing .EV file](#step-4-open-an-existing-ev-file).
 
 === "Python"
 
@@ -49,7 +49,7 @@ This establishes a COM connection between Python (or R) and Echoview. This is th
     ```
 
 ## Step 3: Create a new .EV file and load .raw data
-Once you've established a COM connection, you can create a new .EV file.
+Once you've established a `COM` connection, you can create a new .EV file.
 
 === "Python"
 
