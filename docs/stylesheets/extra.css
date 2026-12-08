@@ -5,7 +5,7 @@
 }
 
 /* Soft-wrap long lines inside code blocks */
-.md-typeset pre > code {
+/* .md-typeset pre > code {
   white-space: pre-wrap;
   word-break: break-word;
-}
+} */
