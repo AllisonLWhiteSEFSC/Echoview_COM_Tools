@@ -1,4 +1,4 @@
-# Creating, Importing, and Exporting Lines in Echoview
+# Creating, Exporting, and Importing Lines in Echoview
 
 Lines are often applied early in acoustic data processing workflows to exclude unwanted data (such as datapoints from the near-field and seafloor/acoustic deadzone) from further analysis. Both virtual and editable lines can be created via automation in Echoview. Lines can also be imported and exported through your automated workflow.
 
@@ -141,8 +141,37 @@ Echoview offers the following [`COM` methods for creating editable lines](https:
 ???+ note "NOTE:"
     If a name is assigned in Python/R to create an Echoview object via the *command interface*, the object created in Python/R is a simple character string. `COM` methods require a `COM` object first be created in Python/R. In the above example, `bestbottom` needs to be written as a `COM` object to use the `COM` method `CreatOffsetLinear` because the virtual line "BestBottom" created in Example 2 under [Creating Virtual Lines](#creating-virtual-lines) was executed using the *command interface* without assigning a `COM` object.
 
+## Exporting Lines
+
+Lines can be exported from Echoview via `COM` as .evl or .csv files. Only use .csv when exporting simple line depth data that you will not need to re-import into Echoview, otherwise use .evl.
+
+!!! example "EXAMPLE 1: Export a Virtual Line to .evl"
+    See Example 3 in [Creating Virtual Lines](#creating-virtual-lines) to create the virtual line "Threshold Cavitation".
+
+    === "Python"
+
+        ```python
+        # Create a COM object for the line "Threshold Cavitation"
+        thresholdcavitation = EvFile.Lines.FindByName("Threshold Cavitation")
+        
+        # Export virtual line "Threshold Cavitation" to "thresholdcavitation.evl" in the current directory
+        import os
+        thresholdcavitation.Export(os.path.join(os.getcwd(),"thresholdcavitation.evl"))
+        ```
+
+    === "R"
+
+        ```r
+        # Create a COM object for the line "Threshold Cavitation"
+        thresholdcavitation <- EvFile$Lines$FindByName("Threshold Cavitation")
+        
+        # Export virtual line "Threshold Cavitation" to "thresholdcavitation.evl" in the working directory
+        thresholdcavitation$Export(paste0(getwd(),"/thresholdcavitation.evl"))
+        ```
+
 ## Importing an Existing Line
 
+To import lines into Echoview, simply use the `COM` command `Import` on the `COM` object for your .EV File. You can only import .evl lines following the [line definition file format](https://support.echoview.com/WebHelp/Using_Echoview/Exporting/Exporting_Data/Exporting_line_data.htm#Line_definition_file_format). The line you import will be an editable line in Echoview, even if it was previously a virtual line exported from Echoview.
 
+!!! example "EXAMPLE 1: Import a "
 
-## Exporting Lines
