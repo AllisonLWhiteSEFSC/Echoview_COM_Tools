@@ -181,7 +181,7 @@ Lines can be exported from Echoview via `COM` as .evl or .csv files. Only use .c
 
 ## Importing an Existing Line
 
-To import lines into Echoview, simply use the `COM` command `Import` on the `COM` object for your .EV File. You can only import .evl lines following the [line definition file format](https://support.echoview.com/WebHelp/Using_Echoview/Exporting/Exporting_Data/Exporting_line_data.htm#Line_definition_file_format). The line you import will be an editable line in Echoview, even if it was previously a virtual line exported from Echoview.
+To import lines into Echoview, simply use the `COM` command `Import` on the `COM` object for your .EV File. You can only import lines from .evl files following the [line definition file format](https://support.echoview.com/WebHelp/Using_Echoview/Exporting/Exporting_Data/Exporting_line_data.htm#Line_definition_file_format). The line you import will be an editable line in Echoview, even if it was previously a virtual line exported from Echoview.
 
 !!! example "EXAMPLE 1: Import a Line from .evl"
 
