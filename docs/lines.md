@@ -1,10 +1,10 @@
 # Creating, Exporting, and Importing Lines in Echoview
 
-Lines are often applied early in acoustic data processing workflows to exclude unwanted data (such as datapoints from the near-field and seafloor/acoustic deadzone) from further analysis. Both virtual and editable lines can be created via automation in Echoview. Lines can also be imported and exported through your automated workflow.
+Lines are often applied early in acoustic data processing workflows to exclude unwanted data (such as datapoints from the near-field and seafloor/acoustic deadzone) from further analysis. Both virtual and editable lines can be created via automation in Echoview. Lines can also be exported and imported through your automated workflow.
 
 ## Creating Virtual Lines
 
-The easiest way to create virtual lines is using `CreateLine` in the command interface.
+The easiest way to create virtual lines is using `CreateLine` in the *command interface*.
 
 !!! example "EXAMPLE 1: Create a Fixed Depth Line"
     The `FixedDepthLineOperator` does not require any operand to generate a virtual line at a fixed depth. The object listed in the command structure can be set to `Ev File`.
@@ -80,7 +80,12 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
             # Threshold (dB): -70
             # Maximum detection distance (m): 10
             # Direction of detection: Below operand line
-        EvApp.Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
+        EvApp.Exec("Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | "
+            "Properties DetectMinimumThreshold =| true | "
+            "Properties Threshold =| -70 | "
+            "Properties MaximumDistance =| 10 | "
+            "Properties DetectUpwards =| false | "
+            "Name =| Threshold Cavitation")
         ```
 
     === "R"
@@ -91,7 +96,12 @@ The easiest way to create virtual lines is using `CreateLine` in the command int
             # Threshold (dB): -70
             # Maximum detection distance (m): 10
             # Direction of detection: Below operand line
-        EvApp$Exec('Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | Properties DetectMinimumThreshold =| true | Properties Threshold =| -70 | Properties MaximumDistance =| 10 | Properties DetectUpwards =| false | Name =| Threshold Cavitation')
+        EvApp$Exec("Fileset 1: Sv pings T1 | CreateLine ThresholdOffsetOperator | near-field | "
+            "Properties DetectMinimumThreshold =| true | "
+            "Properties Threshold =| -70 | "
+            "Properties MaximumDistance =| 10 | "
+            "Properties DetectUpwards =| false | "
+            "Name =| Threshold Cavitation")
         ```
 
 ## Creating Editable Lines
@@ -173,5 +183,16 @@ Lines can be exported from Echoview via `COM` as .evl or .csv files. Only use .c
 
 To import lines into Echoview, simply use the `COM` command `Import` on the `COM` object for your .EV File. You can only import .evl lines following the [line definition file format](https://support.echoview.com/WebHelp/Using_Echoview/Exporting/Exporting_Data/Exporting_line_data.htm#Line_definition_file_format). The line you import will be an editable line in Echoview, even if it was previously a virtual line exported from Echoview.
 
-!!! example "EXAMPLE 1: Import a "
+!!! example "EXAMPLE 1: Import a Line from .evl"
 
+    === "Python"
+        ```python
+        # Import a line from .evl
+        EvFile.Import(r"InsertPathHere.evl") # replace with the full path to your .evl file.
+        ```
+
+    === "R"
+        ```r
+        # Import a line from .evl
+        EvFile$Import("InsertPathHere.evl") # replace with the full path to your .evl file.
+        ```
