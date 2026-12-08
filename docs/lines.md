@@ -133,7 +133,7 @@ Echoview offers several `COM` methods for creating editable lines.
         bottomoffset$Name <- "BottomOffset"
         ```
 
-!!!+ note "NOTE:"
+???+ note "NOTE:"
     If a name is assigned in Python/R to create an Echoview object via the *command interface*, the object created in Python/R is a simple character string. `COM` methods require a `COM` object first be created in Python/R. In the above example, `bestbottom` needs to be written as a `COM` object to use the `COM` method `CreatOffsetLinear` because the virtual line "BestBottom" created in Example 2 under [Creating Virtual Lines](#creating-virtual-lines) was executed using the *command interface* without assigning a `COM` object.
 
 ## Importing an Existing Line
