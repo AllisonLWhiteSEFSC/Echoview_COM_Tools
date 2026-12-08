@@ -23,6 +23,19 @@ Before creating regions, it's useful to create a region class. This is the categ
         EvFile$RegionClasses$Add("schools")
         ```
 
-## Importing Regions
+## Defining New Regions
+
+There are three ways to define new regions to an echogram:
+
+1. Manually define regions in Echoview using a selection tool,
+2. Detect regions using algorithms such as `DetectSchools` or `DetectFishTracks`, or
+3. Import regions created outside of Echoview.
+
+!!! example "EXAMPLE 1: Define Regions Through the School Detection Algorithm"
+
+!!! example "EXAMPLE 2: Define Regions Through the Fish Track Detection Algorithm"
+
+!!! example "EXAMPLE 3: Import Regions Defined Outside of Echoview"
+
 
 ## Exporting Regions
