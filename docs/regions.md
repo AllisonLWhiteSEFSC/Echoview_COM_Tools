@@ -1,6 +1,6 @@
-# Creating, Exporting, and Importing Regions in Echoview
+# Creating, Importing, and Exporting Regions in Echoview
 
-Regions are used to classify, exclude, or otherwise annotate datapoints with similar characteristics in Echoview. Like lines, Echoview regions can be created, exported, and imported through scripting.
+Regions are used to classify, exclude, or otherwise annotate datapoints with similar characteristics in Echoview. Like lines, Echoview regions can be created, imported, and exported through scripting.
 
 ## Creating Region Classes
 
@@ -32,8 +32,98 @@ There are three ways to define new regions to an echogram:
 3. Import regions created outside of Echoview.
 
 !!! example "EXAMPLE 1: Define Regions Through the School Detection Algorithm"
+    To detect schools via scripting, first use the *command interface* to set the school detection parameters in the EV File Properties. 
 
+    === "Python"
+
+        ```python
+        # Configure school detection parameters:
+        EvApp.Exec("School detection configuration 1 | SchoolsDistanceMode =| PingNumber")
+        EvApp.Exec("School detection configuration 1 | SchoolsMaximumHorizontalLinkDistanceInPings =| 1") #pings
+        EvApp.Exec("School detection configuration 1 | SchoolsMaximumVerticalLinkDistance =| 0.1") #m
+        EvApp.Exec("School detection configuration 1 | SchoolsMinimumCandidateVertical =| 0.01") #m
+        EvApp.Exec("School detection configuration 1 | SchoolsMinimumCandidateHorizontalPings =| 3") #pings
+        EvApp.Exec("School detection configuration 1 | SchoolsMinimumTotalVertical =| 0.01") #m
+        EvApp.Exec("School detection configuration 1 | SchoolsMinimumTotalHorizontalPings =| 3") #pings
+        ```
+
+    === "R"
+
+        ```r
+        # Configure school detection parameters:
+        EvApp$Exec("School detection configuration 1 | SchoolsDistanceMode =| PingNumber")
+        EvApp$Exec("School detection configuration 1 | SchoolsMaximumHorizontalLinkDistanceInPings =| 1") #pings
+        EvApp$Exec("School detection configuration 1 | SchoolsMaximumVerticalLinkDistance =| 0.1") #m
+        EvApp$Exec("School detection configuration 1 | SchoolsMinimumCandidateVertical =| 0.01") #m
+        EvApp$Exec("School detection configuration 1 | SchoolsMinimumCandidateHorizontalPings =| 3") #pings
+        EvApp$Exec("School detection configuration 1 | SchoolsMinimumTotalVertical =| 0.01") #m
+        EvApp$Exec("School detection configuration 1 | SchoolsMinimumTotalHorizontalPings =| 3") #pings
+        ```
+
+    !!! tip
+        To view available school detection configuration properties and their accepted values, View the "Detection" page under "Singlebeam School Detection Configuration" in the "Properties Information" window in Echoview.
+
+        <div align="center">
+          <img src="../assets/ev_school_detection_properties.png" width="70%" alt="Echoview Singlebeam School Detection Configuration in the Properties Information window" />
+        </div>
+
+    Once your school detection parameters are configured, use the *command interface* to set the preferred school detection configuration for the acoustic variable you plan to detect schools from and apply a data threshold. 
+
+    === "Python"
+
+        ```python
+        # Set the preferred school detection configuration and a minimum data threshold of -60 dB to the variable "Fileset 1: Sv pings T1"
+        EvApp.Exec("Fileset 1: Sv pings T1 | Properties PreferredSingleBeamSchoolsDetectionConfiguration = | School detection configuration 1 | "
+            "Properties ApplyMinimumDataThreshold = | true | "
+            "Properties LockMinimumDataThresholdToMinimumColor = | false | "
+            "Properties MinimumDataThreshold = | -60")
+        ```
+
+     === "R"
+
+        ```r
+        # Set the preferred school detection configuration and a minimum data threshold of -60 dB to the variable "Fileset 1: Sv pings T1"
+        EvApp$Exec("Fileset 1: Sv pings T1 | Properties PreferredSingleBeamSchoolsDetectionConfiguration = | School detection configuration 1 | "
+            "Properties ApplyMinimumDataThreshold = | true | "
+            "Properties LockMinimumDataThresholdToMinimumColor = | false | "
+            "Properties MinimumDataThreshold = | -60")
+        ```
+
+    Now that your school detection parameters are configured, set as the preferred school detection configuration for your acoustic variable, and a data threshold applied to the acoustic variable, you can use `COM` to run the school detection in Echoview.
+
+    === "Python"
+
+        ```python
+        # Create a COM object for the acoustic variable "Fileset 1: Sv pings T1"
+        svraw = EvFile.Variables.FindByName("Fileset 1: Sv pings T1")
+
+        # Detect schools with the following arguments:
+            # Class = "schools"
+            # FirstPing = -1 (default value for the first ping in the echogram)
+            # LastPing = =1 (default value for the last ping in the echogram)
+            # DeleteExisting = True (deletes existing regions within the assigned class before detecting schools)
+        svraw.DetectSchools("schools",-1,-1,True)
+        ```
+
+    === "R"
+
+        ```r
+        # Create a COM object for the acoustic variable "Fileset 1: Sv pings T1"
+        svraw = EvFile$Variables$FindByName("Fileset 1: Sv pings T1")
+
+        # Detect schools with the following arguments:
+            # Class = "schools"
+            # FirstPing = -1 (default value for the first ping in the echogram)
+            # LastPing = =1 (default value for the last ping in the echogram)
+            # DeleteExisting = TRUE (deletes existing regions within the assigned class before detecting schools)
+        svraw$DetectSchools("schools",-1,-1,TRUE)
+        ```
+    
 !!! example "EXAMPLE 2: Define Regions Through the Fish Track Detection Algorithm"
+
+
+???+ note "NOTE:"
+    The option to save multiple school detection/fish track detection configurations was introduced in Echoview 17. If you are using an older version of Echoview, do not include the specified detection configuration when changing the parameters in the EV File properties or set the preferred detection configuration in your acoustic variable. Example: `EvApp.Exec("School detection configuration 1 | SchoolsDistanceMode = | PingNumber")` in Echoview 17+ would be `EvApp.Exec("SchoolsDistanceMode = | PingNumber")` in older versions.
 
 !!! example "EXAMPLE 3: Import Regions Defined Outside of Echoview"
 
