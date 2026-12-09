@@ -120,7 +120,7 @@ There are three ways to define new regions in an echogram:
         ```
     
 !!! example "EXAMPLE 2: Define Regions Through the Fish Track Detection Algorithm"
-    Scripting a fish track detection to define regions for single target data is very similar to detecting schools. See Example 2 under <a href="add_new_variables">Creating New Acoustic Variables</a> on how to create a single target detection variable. First, use the *command interface* to set the fish track detection parameters in the EV File Properties.
+    Scripting a fish track detection to define regions for single target data is very similar to detecting schools. See Example 2 under [Creating New Acoustic Variables](add_new_variables.md) on how to create a single target detection variable. First, use the *command interface* to set the fish track detection parameters in the EV File Properties.
 
     === "Python"
 
