@@ -21,7 +21,7 @@ To create new variables, you first need to create a `COM` object referencing the
     ```
 
 ???+ note "NOTE:"
-    The variable name in `FindByName()` needs to match the exact name assigned to your operand variable in Echoview, including the transducer number (eg. T1) for raw variables. See <a href="automation">Tips for Automating Batch Processing</a> for information on how to create a list of existing Echoview transducers and variables in Python/R for ease in automating this process.
+    The variable name in `FindByName()` needs to match the exact name assigned to your operand variable in Echoview, including the transducer number (eg. T1) for raw variables. See [Tips for Automating Batch Processing](automation.md) for information on how to create a list of existing Echoview transducers and variables in Python/R for ease in automating this process.
  
 Once you've referenced the operand variable, you can create the new variable directly from the `COM` object you created using the enum value for the new operator listed in Echoview's [EOperators](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
 
