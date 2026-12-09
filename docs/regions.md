@@ -25,7 +25,7 @@ Before creating regions, it's useful to create a region class. This is the categ
 
 ## Defining New Regions
 
-There are three ways to define new regions to an echogram:
+There are three ways to define new regions in an echogram:
 
 1. Manually define regions in Echoview using a selection tool,
 2. Detect regions using algorithms such as `DetectSchools` or `DetectFishTracks`, or
@@ -60,8 +60,8 @@ There are three ways to define new regions to an echogram:
         EvApp$Exec("School detection configuration 1 | SchoolsMinimumTotalHorizontalPings =| 3") #pings
         ```
 
-    !!! tip
-        To view available school detection configuration properties and their accepted values, View the "Detection" page under "Singlebeam School Detection Configuration" in the "Properties Information" window in Echoview.
+    ???+ tip
+        To view available school detection configuration properties and their accepted values, view the "Detection" page under "Singlebeam School Detection Configuration" in the "Properties Information" window in Echoview.
 
         <div align="center">
           <img src="../assets/ev_school_detection_properties.png" width="70%" alt="Echoview Singlebeam School Detection Configuration in the Properties Information window" />
@@ -78,8 +78,8 @@ There are three ways to define new regions to an echogram:
             "Properties LockMinimumDataThresholdToMinimumColor = | false | "
             "Properties MinimumDataThreshold = | -60")
         ```
-
-     === "R"
+        
+    === "R"
 
         ```r
         # Set the preferred school detection configuration and a minimum data threshold of -60 dB to the variable "Fileset 1: Sv pings T1"
