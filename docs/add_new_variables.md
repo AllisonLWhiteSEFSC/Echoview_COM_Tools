@@ -25,7 +25,7 @@ To create new variables, you first need to create a `COM` object referencing the
  
 Once you've referenced the operand variable, you can create the new variable directly from the `COM` object you created using the enum value for the new operator listed in Echoview's [EOperators](https://support.echoview.com/WebHelp/How_To/Run_Echoview_Using_Scripts/COM_Objects/EOperator.htm).
 
-!!! example "EXAMPLE: Create a Copy Variable"
+!!! example "EXAMPLE 1: Create a Copy Variable"
 
     === "Python"
     
@@ -50,7 +50,7 @@ For variables that require **two or more operands**, you must:
 2. Create a `COM` object for your new variable, and
 3. Use `SetOperand` to assign all additional operands.
 
-!!! example "EXAMPLE: Create a Single Target Detection Variable with Two Operands"
+!!! example "EXAMPLE 2: Create a Single Target Detection Variable with Two Operands"
     Create a "single target detection - split beam (method 2)" variable from a raw TS variable and set the second operand to a raw angular position variable:
 
     === "Python"
