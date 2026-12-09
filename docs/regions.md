@@ -89,7 +89,7 @@ There are three ways to define new regions in an echogram:
             "Properties MinimumDataThreshold = | -60")
         ```
 
-    Now that your school detection parameters are configured, set as the preferred school detection configuration for your acoustic variable, and a data threshold applied to the acoustic variable, you can use `COM` to run the school detection in Echoview.
+    Now that your school detection parameters are configured, set as the preferred school detection configuration for your acoustic variable, and a data threshold applied to the acoustic variable, you can use the `COM` method `DetectSchools` to run the school detection in Echoview.
 
     === "Python"
 
@@ -120,7 +120,35 @@ There are three ways to define new regions in an echogram:
         ```
     
 !!! example "EXAMPLE 2: Define Regions Through the Fish Track Detection Algorithm"
+    Scripting a fish track detection to define regions for single target data is very similar to detecting schools. See Example 2 under <a href="add_new_variables">Creating New Acoustic Variables</a> on how to create a single target detection variable. First, use the *command interface* to set the fish track detection parameters in the EV File Properties.
 
+    === "Python"
+
+        ```python
+        # Configure fish track detection parameters:
+        EvApp.Exec("Fish track detection configuration 1 | TrackDetectionMaximumPingGap =| 3 | "
+            "TrackDetectionWeightMajorAxis = | 30 | "
+            "TrackDetectionWeightMinorAxis = | 30 | "
+            "TrackDetectionWeightRange = | 40 | "
+            "TrackDetectionWeightTs = | 20 | "
+            "TrackDetectionWeightPingGap = | 20 | "
+            "TrackDetectionMinimumSingleTargets = | 5 | "
+            "TrackDetectionMinimumPings = | 4")
+        ```
+
+    === "R"
+
+        ```r
+        # Configure fish track detection parameters:
+        EvApp$Exec("Fish track detection configuration 1 | TrackDetectionMaximumPingGap =| 3 | "
+            "TrackDetectionWeightMajorAxis = | 30 | "
+            "TrackDetectionWeightMinorAxis = | 30 | "
+            "TrackDetectionWeightRange = | 40 | "
+            "TrackDetectionWeightTs = | 20 | "
+            "TrackDetectionWeightPingGap = | 20 | "
+            "TrackDetectionMinimumSingleTargets = | 5 | "
+            "TrackDetectionMinimumPings = | 4")
+        ```    
 
 ???+ note "NOTE:"
     The option to save multiple school detection/fish track detection configurations was introduced in Echoview 17. If you are using an older version of Echoview, do not include the specified detection configuration when changing the parameters in the EV File properties or set the preferred detection configuration in your acoustic variable. Example: `EvApp.Exec("School detection configuration 1 | SchoolsDistanceMode = | PingNumber")` in Echoview 17+ would be `EvApp.Exec("SchoolsDistanceMode = | PingNumber")` in older versions.
