@@ -150,6 +150,60 @@ There are three ways to define new regions in an echogram:
             "TrackDetectionMinimumPings = | 4")
         ```    
 
+    Then, use the *command interface* to set the preferred fish track detection configuration for the single target detection variable you plan to detect fish tracks from and set the TS threshold (defaults to -50 dB). *Optional*: If you haven't already assigned a detailed name to your single target detection variable in Echoview, you can do so via `COM` or the *command interface*. See Example 2 under [Creating New Acoustic Variables](add_new_variables.md) for the creation of the `COM` object `sed`. 
+
+    === "Python"
+
+        ```python
+        # Use the COM object "sed" to change the name of the single target detection variable in Echoview
+        sed.Name = "Single Target Detection 18kHz"
+        
+        # Set the preferred fish track detection configuration and a TS threshold of -46 dB to the variable "Single Target Detection 18kHz"
+        EvApp.Exec("Single Target Detection 18kHz | Properties PreferredFishTrackDetectionConfiguration = | Fish track detection configuration 1 | "
+            "Properties TSThreshold = | -46")
+        ```
+
+    === "R"
+
+        ```r
+        # Use the COM object "sed" to change the name of the single target detection variable in Echoview
+        sed$Name = "Single Target Detection 18kHz"
+        
+        # Set the preferred fish track detection configuration and a TS threshold of -46 dB to the variable "Single Target Detection 18kHz"
+        EvApp$Exec("Single Target Detection 18kHz | Properties PreferredFishTrackDetectionConfiguration = | Fish track detection configuration 1 | "
+            "Properties TSThreshold = | -46")
+        ```
+
+    After creating a region class to assign the fish tracks to, you can use the `COM` method `DetectFishTracks` to run the fish track detection in Echoview.
+
+    === "Python"
+
+        ```python
+        # Create the region class "tracks"
+        EvFile.RegionClasses.Add("tracks")
+
+        # Detect fish tracks with the following arguments:
+            # Class = "tracks"
+            # FirstPing = -1 (default value for the first ping in the echogram)
+            # LastPing = =1 (default value for the last ping in the echogram)
+            # DeleteExisting = True (deletes existing regions within the assigned class before detecting fish tracks)
+        sed.DetectFishTracks("tracks",-1,-1,True)
+        ```
+
+    === "R"
+
+        ```r
+        # Create the region class "tracks"
+        EvFile$RegionClasses.Add("tracks")
+
+        # Detect fish tracks with the following arguments:
+            # Class = "tracks"
+            # FirstPing = -1 (default value for the first ping in the echogram)
+            # LastPing = =1 (default value for the last ping in the echogram)
+            # DeleteExisting = TRUE (deletes existing regions within the assigned class before detecting fish tracks)
+        sed$DetectFishTracks("tracks",-1,-1,TRUE)
+        ```
+
 ???+ note "NOTE:"
     The option to save multiple school detection/fish track detection configurations was introduced in Echoview 17. If you are using an older version of Echoview, do not include the specified detection configuration when changing the parameters in the EV File properties or set the preferred detection configuration in your acoustic variable. Example: `EvApp.Exec("School detection configuration 1 | SchoolsDistanceMode = | PingNumber")` in Echoview 17+ would be `EvApp.Exec("SchoolsDistanceMode = | PingNumber")` in older versions.
 
