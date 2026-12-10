@@ -1,0 +1,11 @@
+/* Match code block font size inside admonitions to regular page code blocks */
+.md-typeset .admonition pre,
+.md-typeset details pre {
+  font-size: 0.68rem;
+}
+
+/* Soft-wrap long lines inside code blocks */
+/* .md-typeset pre > code {
+  white-space: pre-wrap;
+  word-break: break-word;
+} */
