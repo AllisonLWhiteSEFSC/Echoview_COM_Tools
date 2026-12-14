@@ -31,6 +31,8 @@ There are three ways to define new regions in an echogram:
 2. Detect regions using algorithms such as `DetectSchools` or `DetectFishTracks`, or
 3. Import regions created outside of Echoview.
 
+### Detection Algorithms
+
 !!! example "EXAMPLE 1: Define Regions Through the School Detection Algorithm"
     To detect schools via scripting, first use the *command interface* to set the school detection parameters in the EV File Properties. 
 
@@ -207,7 +209,67 @@ There are three ways to define new regions in an echogram:
 ???+ note "NOTE:"
     The option to save multiple school detection/fish track detection configurations was introduced in Echoview 17. If you are using an older version of Echoview, do not include the specified detection configuration when changing the parameters in the EV File properties or set the preferred detection configuration in your acoustic variable. Example: `EvApp.Exec("School detection configuration 1 | SchoolsDistanceMode = | PingNumber")` in Echoview 17+ would be `EvApp.Exec("SchoolsDistanceMode = | PingNumber")` in older versions.
 
-!!! example "EXAMPLE 3: Import Regions Defined Outside of Echoview"
+### Importing Regions
+
+Importing regions into Echoview is similar to importing lines: use the `COM` command `Import` on the `COM` object for your .EV file. You can only import regions from .evr files following the [2D region definition file format](https://support.echoview.com/WebHelp/Reference/File_Formats/Export_File_Formats/2D_Region_definition_file_format.htm#2D_region_definition_file_format). The regions you import into Echoview will be assigned to the region class and type defined in your .evr file. If there are existing regions in your .EV file assigned to the same region class, they will be kept along with the regions you are importing to the same class.
+
+=== "Python"
+
+    ```python
+    # Import a region from .evr
+    EvFile.Import(r"InsertPathHere.evr") # replace with the full path to your .evr file.
+    ```
+
+=== "R"
+
+    ```r
+    # Import a region from .evr
+    EvFile$Import("InsertPathHere.evr") # replace with the full path to your .evr file.
+    ```
 
 
 ## Exporting Regions
+
+Region definitions can be exported from Echoview via `COM` as .evr files. To export an acoustic variable integrated by regions, see Example X under [Exporting from Echoview](exporting.md).
+
+!!! example "EXAMPLE 1: Export Definitions of All Regions in a Specified Region Class to .evr"
+    See Example 2 under [Detection Algorithms](#detection-algorithms) for the creation and definition of the "tracks" region class.
+
+    === "Python"
+
+        ```python
+        # Create a COM object for the region class "tracks"
+        tracks = EvFile.RegionClasses.FindByName("tracks")
+        
+        # Export definitions of regions in the "tracks" class to "tracks.evr" in the current directory
+        import os
+        tracks.ExportDefinitions(os.path.join(os.getcwd(),"tracks.evr"))
+        ```
+
+    === "R"
+
+        ```r
+        # Create a COM object for the region class "tracks"
+        tracks <- EvFile$RegionClasses$FindByName("tracks")
+        
+        # Export definitions of regions in the "tracks" class to "tracks.evr" in the working directory
+        tracks$ExportDefinitions(paste0(getwd(),"/tracks.evr"))
+        ```
+
+!!! example "EXAMPLE 2: Export Definitions of Regions in All Region Classes to .evr"
+
+    === "Python"
+
+        ```python
+        # Export definitions of regions in all region classes to "allregions.evr" in the current directory
+        import os
+        EvFile.Regions.ExportDefinitionsAll(os.path.join(os.getcwd(),"allregions.evr"))
+        ```
+
+    === "R"
+
+        ```r
+        # Export definitions of regions in all region classes to "allregions.evr" in the working directory
+        EvFile$Regions$ExportDefinitionsAll(paste0(getwd(),"/allregions.evr"))
+        ```
+        
