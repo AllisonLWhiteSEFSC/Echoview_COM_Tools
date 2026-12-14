@@ -1,10 +1,10 @@
-# Creating, Importing, and Exporting Regions in Echoview
+# Creating, Defining, and Exporting Regions in Echoview
 
 Regions are used to classify, exclude, or otherwise annotate datapoints with similar characteristics in Echoview. Like lines, Echoview regions can be created, imported, and exported through scripting.
 
 ## Creating Region Classes
 
-Before creating regions, it's useful to create a region class. This is the category that your regions will be grouped under and the name that will be referenced to create, export, and/or import your regions.
+Before creating regions, it's useful to create a designated region class. This is the category that your regions will be grouped under and the name that will be referenced to define and/or export your regions.
 
 !!! example "EXAMPLE 1: Create a New Region Class Named "schools""
     Region classes can be created using the `COM` method `Add()` in the `RegionClasses` `COM` collection.
@@ -28,8 +28,8 @@ Before creating regions, it's useful to create a region class. This is the categ
 There are three ways to define new regions in an echogram:
 
 1. Manually define regions in Echoview using a selection tool,
-2. Detect regions using algorithms such as `DetectSchools` or `DetectFishTracks`, or
-3. Import regions created outside of Echoview.
+2. [Detect regions](#detection-algorithms) using algorithms such as `DetectSchools` or `DetectFishTracks`, or
+3. [Import regions](#importing-regions) created outside of Echoview.
 
 ### Detection Algorithms
 
