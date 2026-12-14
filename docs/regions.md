@@ -230,7 +230,7 @@ Importing regions into Echoview is similar to importing lines: use the `COM` com
 
 ## Exporting Regions
 
-Region definitions can be exported from Echoview via `COM` as .evr files. To export an acoustic variable integrated by regions, see Example X under [Exporting from Echoview](exporting.md).
+Region definitions can be exported from Echoview via `COM` as .evr files. To export an acoustic variable integrated by regions, see Example 3 under [Exporting from Echoview](exporting.md).
 
 !!! example "EXAMPLE 1: Export Definitions of All Regions in a Specified Region Class to .evr"
     See Example 2 under [Detection Algorithms](#detection-algorithms) for the creation and definition of the "tracks" region class.
