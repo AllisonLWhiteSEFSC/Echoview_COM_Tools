@@ -3,9 +3,10 @@
 <div align="center">
 
 # Echoview COM Scripting Tools
-**[Documentation](https://allisonlwhitesefsc.github.io/Echoview_COM_Tools/)**
+**[Documentation](https://nmfs-ost.github.io/AA-SI_EchoviewCOMTools/)**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![R 4.0+](https://img.shields.io/badge/R-4.0+-276DC3.svg)](https://cran.r-project.org/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
@@ -18,7 +19,7 @@
 A collection of Python scripts and Jupyter notebooks for automating Echoview workflows via the Windows COM interface.
 
 ## Documentation
-See full [Documentation](https://allisonlwhitesefsc.github.io/Echoview_COM_Tools/)
+See full [Documentation](https://nmfs-ost.github.io/AA-SI_EchoviewCOMTools/) for a practical guide to writing Python or R scripts for automating Echoview workflows.
 
 ## Prerequisites
 * **Operating System:** Windows (required for Echoview COM automation)
